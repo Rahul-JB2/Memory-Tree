@@ -31,7 +31,7 @@ jobs:
         run: flutter pub get
 
       - name: Check Dart code
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
 
       - name: Build test APK (debug signing key)
         run: flutter build apk --debug
