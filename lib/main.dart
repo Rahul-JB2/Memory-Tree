@@ -151,7 +151,20 @@ class _PersonSheetState extends State<PersonSheet>{
   return Container(height:MediaQuery.of(context).size.height*.78,decoration:const BoxDecoration(color:Color(0xFF10231D),borderRadius:BorderRadius.vertical(top:Radius.circular(28))),child:Column(children:[
    const SizedBox(height:12),Container(width:42,height:4,decoration:BoxDecoration(color:Colors.white30,borderRadius:BorderRadius.circular(8))),
    Padding(padding:const EdgeInsets.fromLTRB(22,22,22,15),child:Row(children:[CircleAvatar(radius:34,backgroundColor:const Color(0xFF345D49),child:Text(p.name.isEmpty?'?':p.name[0].toUpperCase(),style:const TextStyle(fontSize:26,color:mint))),const SizedBox(width:14),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(p.name,style:const TextStyle(fontFamily:'serif',fontSize:27,fontWeight:FontWeight.bold)),Text(p.role,style:const TextStyle(color:mint)),Text('${p.place}  ·  ${p.year}',style:const TextStyle(color:Colors.white60,fontSize:12))])),IconButton(onPressed:()=>Navigator.pop(context),icon:const Icon(Icons.close))])),
-   Row(children:List.generate(3,(i){final labels=['Memories','Details','Photos'];return Expanded(child(TextButton(onPressed:()=>setState(()=>tab=i),child:Text(labels[i],style:TextStyle(color:tab==i?mint:Colors.white54,fontWeight:tab==i?FontWeight.bold:FontWeight.normal))))); })),
+   Row(
+    children: List.generate(3, (i) {
+     const labels = ['Memories', 'Details', 'Photos'];
+     return Expanded(
+      child: TextButton(
+       onPressed: () => setState(() => tab = i),
+       child: Text(labels[i], style: TextStyle(
+        color: tab == i ? mint : Colors.white54,
+        fontWeight: tab == i ? FontWeight.bold : FontWeight.normal,
+       )),
+      ),
+     );
+    }),
+   ),
    const Divider(color:Colors.white12,height:1),
    Expanded(child:tab==0?ListView(padding:const EdgeInsets.all(20),children:[
     if(p.memories.isEmpty)const Padding(padding:EdgeInsets.all(25),child:Text('No memories yet. Add the first moment you remember.',textAlign:TextAlign.center,style:TextStyle(color:Colors.white54))),
