@@ -24,7 +24,7 @@ class MemoryTreeApp extends StatelessWidget {
 }
 
 class Person {
-  Person({required this.id, required this.name, required this.group, required this.place, required this.year, this.role = 'Friend', this.memories = const []});
+  Person({required this.id, required this.name, required this.group, required this.place, required this.year, this.role = 'Friend', List<Memory>? memories}) : memories = memories ?? [];
   final String id; String name; String group; String place; String year; String role; List<Memory> memories;
   Map<String,dynamic> toJson() => {'id':id,'name':name,'group':group,'place':place,'year':year,'role':role,'memories':memories.map((m)=>m.toJson()).toList()};
   factory Person.fromJson(Map<String,dynamic> j) => Person(id:j['id'],name:j['name'],group:j['group'],place:j['place'],year:j['year'],role:j['role']??'Friend',memories:(j['memories'] as List? ?? []).map((e)=>Memory.fromJson(e)).toList());
@@ -53,9 +53,8 @@ class _TreeHomeState extends State<TreeHome> {
     Person(id:'11',name:'Rohan',group:'College',place:'College',year:'2023'),
     Person(id:'12',name:'Sameer',group:'Friends',place:'Bhiwandi',year:'2016'),
   ];
-  bool loaded=false;
   @override void initState(){super.initState();_load();}
-  Future<void> _load() async { final p=await SharedPreferences.getInstance(); final raw=p.getString('memory_tree_people'); if(raw!=null){try{people=(jsonDecode(raw) as List).map((e)=>Person.fromJson(e)).toList();}catch(_){}} if(mounted)setState(()=>loaded=true); }
+  Future<void> _load() async { final p=await SharedPreferences.getInstance(); final raw=p.getString('memory_tree_people'); if(raw!=null){try{people=(jsonDecode(raw) as List).map((e)=>Person.fromJson(e)).toList();}catch(_){}} if(mounted)setState((){}); }
   Future<void> _save() async {final p=await SharedPreferences.getInstance();await p.setString('memory_tree_people',jsonEncode(people.map((e)=>e.toJson()).toList()));}
   List<Person> get visible {final q=search.text.trim().toLowerCase();return q.isEmpty?people:people.where((p)=>' ${p.name} ${p.group} ${p.place} ${p.year}'.toLowerCase().contains(q)).toList();}
   int get memoryCount=>people.fold(0,(n,p)=>n+p.memories.length);
