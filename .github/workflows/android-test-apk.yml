@@ -33,6 +33,9 @@ jobs:
       - name: Check Dart code
         run: flutter analyze --no-fatal-infos
 
+      - name: Generate Android platform project
+        run: flutter create --platforms=android --project-name memory_tree .
+
       - name: Build test APK (debug signing key)
         run: flutter build apk --debug
 
