@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -75,7 +74,7 @@ class _TreeHomeState extends State<TreeHome> {
     final groups=['Family','School','Coaching','College','Friends'];
     return Scaffold(body:SafeArea(child:Column(children:[
       Padding(padding:const EdgeInsets.fromLTRB(18,12,18,8),child:Row(children:[
-        Container(width:42,height:42 decoration:BoxDecoration(color:const Color(0xFF18372B),borderRadius:BorderRadius.circular(15)),child:const Icon(Icons.nature, color:mint)),
+        Container(width:42,height:42,decoration:BoxDecoration(color:const Color(0xFF18372B),borderRadius:BorderRadius.circular(15)),child:const Icon(Icons.nature, color:mint)),
         const SizedBox(width:11),const Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('Memory Tree',style:TextStyle(fontFamily:'serif',fontSize:25,fontWeight:FontWeight.w700)),Text('Every person leaves a story',style:TextStyle(color:Color(0xFF9FB9A8),fontSize:12))])),
         IconButton(onPressed:()=>showAboutDialog(context:context,applicationName:'Memory Tree',applicationVersion:'1.0.0',children:[const Text('A personal, growing tree for people and memories.')]),icon:const Icon(Icons.more_horiz))
       ])),
